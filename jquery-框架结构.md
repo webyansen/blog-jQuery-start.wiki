@@ -25,5 +25,6 @@
 * 如果手工将其prototype 设置为另外一个对象，
 * 那么新对象自然不会具有原对象的constructor值，
 * 所以需要重新设置其constructor 值。
+覆盖了原型对象属性constructor，使他指向jQuery构造函数。
 */
-#2
+#2运用jQuery构造函数的原型对象jQuery.fn覆盖jQuery.fn.init()的原型对象。
