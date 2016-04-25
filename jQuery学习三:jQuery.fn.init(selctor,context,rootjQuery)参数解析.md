@@ -12,26 +12,32 @@ if(!selector){
 `
 ###参数selector是DOM元素：
 **如果参数selector有属性nodeType,则认为selector是DOM元素；**
-* if ( selector.nodeType ) {
-*   this.context = this[0] = selector;
-*   this.length = 1;
-*   return this;
-* };
+`
+if ( selector.nodeType ) {
+  this.context = this[0] = selector;
+  this.length = 1;
+  return this;
+};
+`
 ###参数selector是字符串"body"：
-* if ( selector === "body" && !context && document.body ) {
-*   this.context = document;
-*   this[0] = document.body;
-*   this.selector = selector;
-*   this.length = 1;
-*   return this;
-* };
+`
+if ( selector === "body" && !context && document.body ) {
+  this.context = document;
+  this[0] = document.body;
+  this.selector = selector;
+  this.length = 1;
+  return this;
+};
+`
 ###参数selector是其他字符串：
 **先检查是html代码还是＃id,如果以"<"开头,以">"结尾，并且长度大于等于3，则假设这个字符串是html片段。否则就要做正则quickExpr检查。**
-* if ( selector.charAt(0) === "<" && selector.charAt( selector.length - 1 ) === ">" && selector.length >= 3 ){
-*    match = [ null, selector, null ];
-* } else {
-*    match = quickExpr.exec( selector );
-* };
+`
+if ( selector.charAt(0) === "<" && selector.charAt( selector.length - 1 ) === ">" && selector.length >= 3 ){
+  match = [ null, selector, null ];
+} else {
+  match = quickExpr.exec( selector );
+};
+`
 正则quickExpr包含两个分组，依次匹配html代码和id。如果匹配成功，则数组的第一元素为参数selector，第二个元素为匹配的html代码或undefined,第三个元素为匹配的id或undefined。如：
 * quickExpr.exec("#target");             // ["#target",undefined,"#target"]
 * quickExpr.exec("#target");             // ["#target",undefined,"#target"]
