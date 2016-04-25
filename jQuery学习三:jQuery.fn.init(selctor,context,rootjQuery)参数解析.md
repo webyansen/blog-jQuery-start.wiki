@@ -5,9 +5,11 @@
 ### 参数selector:
 ###参数可转换为 false；例如undefined、空字符串、null等。
 代码：
-* if(!selector){
-*   return false
-* };
+`
+if(!selector){
+  return false
+};
+`
 ###参数selector是DOM元素：
 **如果参数selector有属性nodeType,则认为selector是DOM元素；**
 * if ( selector.nodeType ) {
