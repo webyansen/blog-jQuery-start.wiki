@@ -32,3 +32,6 @@ if ( selector.charAt(0) === "<" && selector.charAt( selector.length - 1 ) === ">
 };
 正则quickExpr包含两个分组，依次匹配html代码和id。如果匹配成功，则数组的第一元素为参数selector，第二个元素为匹配的html代码或undefined,第三个元素为匹配的id或undefined。如：
 quickExpr.exec("#target");             // ["#target",undefined,"#target"]
+quickExpr.exec("#target");             // ["#target",undefined,"#target"]
+quickExpr.exec("#target");             // ["#target",undefined,"#target"]
+quickExpr.exec("#target");             // ["#target",undefined,"#target"]
